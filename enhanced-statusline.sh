@@ -100,10 +100,14 @@ if [ "$REMAINING" -lt 0 ]; then
     REMAINING=0
 fi
 
-# Format tokens in K notation
+# Format tokens in K or M notation
 format_tokens() {
     local tokens=$1
-    if [ "$tokens" -ge 1000 ]; then
+    if [ "$tokens" -ge 1000000 ]; then
+        # Format as M with one decimal
+        local millions=$((tokens / 100000))
+        echo "$((millions / 10)).$((millions % 10))M"
+    elif [ "$tokens" -ge 1000 ]; then
         echo "$((tokens / 1000))K"
     else
         echo "${tokens}"
@@ -129,6 +133,31 @@ fi
 
 # Get auth type
 AUTH_TYPE=$(detect_auth_type)
+
+# =============================================================================
+# 5-HOUR WINDOW USAGE (Subscription mode only)
+# =============================================================================
+FIVE_HOUR_TOKENS=0
+FIVE_HOUR_RESET_MIN=0
+FIVE_HOUR_DISPLAY=""
+
+if [ "$AUTH_TYPE" = "SUB" ]; then
+    SCRIPT_DIR="$(dirname "${BASH_SOURCE[0]}")"
+    USAGE_SCRIPT="$SCRIPT_DIR/5hour-usage.py"
+
+    # Fallback locations
+    if [ ! -f "$USAGE_SCRIPT" ]; then
+        USAGE_SCRIPT="$HOME/.claude/scripts/5hour-usage.py"
+    fi
+
+    if [ -f "$USAGE_SCRIPT" ] && command -v python3 &> /dev/null; then
+        USAGE_JSON=$(python3 "$USAGE_SCRIPT" 2>/dev/null)
+        if [ -n "$USAGE_JSON" ]; then
+            FIVE_HOUR_TOKENS=$(echo "$USAGE_JSON" | jq -r '.tokens // 0' 2>/dev/null)
+            FIVE_HOUR_RESET_MIN=$(echo "$USAGE_JSON" | jq -r '.reset_minutes // 0' 2>/dev/null)
+        fi
+    fi
+fi
 
 # =============================================================================
 # COLOR CODING (ANSI)
@@ -161,6 +190,28 @@ else
     AUTH_COLOR=$GREEN
 fi
 
+# 5-hour usage color (rough limits: ~5M for Opus, varies by plan)
+FIVE_HOUR_LIMIT=5000000
+if [ "$FIVE_HOUR_TOKENS" -ge $((FIVE_HOUR_LIMIT * 80 / 100)) ]; then
+    FIVE_HOUR_COLOR=$RED
+elif [ "$FIVE_HOUR_TOKENS" -ge $((FIVE_HOUR_LIMIT * 60 / 100)) ]; then
+    FIVE_HOUR_COLOR=$YELLOW
+else
+    FIVE_HOUR_COLOR=$GREEN
+fi
+FIVE_HOUR_DISPLAY=$(format_tokens $FIVE_HOUR_TOKENS)
+
+# Format reset time as Xh Ym or Ym
+format_reset_time() {
+    local minutes=$1
+    if [ "$minutes" -ge 60 ]; then
+        echo "$((minutes / 60))h$((minutes % 60))m"
+    else
+        echo "${minutes}m"
+    fi
+}
+FIVE_HOUR_RESET_DISPLAY=$(format_reset_time $FIVE_HOUR_RESET_MIN)
+
 # =============================================================================
 # BUILD OUTPUT
 # =============================================================================
@@ -181,6 +232,14 @@ OUTPUT+="${CYAN}${MODEL_SHORT}${RESET}"
 
 # Auth type
 OUTPUT+=" ${DIM}|${RESET} ${AUTH_COLOR}${AUTH_TYPE}${RESET}"
+
+# 5-hour usage (subscription only)
+if [ "$AUTH_TYPE" = "SUB" ] && [ "$FIVE_HOUR_TOKENS" -gt 0 ]; then
+    OUTPUT+=" ${DIM}|${RESET} ${FIVE_HOUR_COLOR}5h:${FIVE_HOUR_DISPLAY}${RESET}"
+    if [ "$FIVE_HOUR_RESET_MIN" -gt 0 ]; then
+        OUTPUT+=" ${DIM}(${FIVE_HOUR_RESET_DISPLAY})${RESET}"
+    fi
+fi
 
 # Context window with visual bar
 BAR_WIDTH=10

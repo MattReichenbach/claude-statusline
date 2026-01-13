@@ -8,6 +8,7 @@ A custom statusline for [Claude Code](https://claude.ai/claude-code) that displa
 
 - **Model** - Current model (Opus, Sonnet, or Haiku)
 - **Auth Type** - API (using API key) or SUB (Claude subscription)
+- **5-Hour Usage** - Token usage in rolling 5-hour window (subscription mode only)
 - **Context Window** - Visual progress bar showing usage
 - **Token Count** - Current tokens / total context size
 - **Remaining** - Usable tokens left before auto-compact
@@ -61,10 +62,12 @@ Or manually remove the script and `statusLine` key from settings.json.
 - Claude Code CLI
 - `jq` (for install script, optional for manual install)
 - `bc` (usually pre-installed on macOS/Linux)
+- `python3` (for 5-hour usage tracking, optional)
 
 ## Color Coding
 
 - **Context bar**: Green (<60%), Yellow (60-80%), Red (>80%)
+- **5-hour usage**: Green (<60%), Yellow (60-80%), Red (>80%) of ~5M limit
 - **Auth type**: Green (subscription), Yellow (API key)
 
 ## License

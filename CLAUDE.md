@@ -12,7 +12,14 @@ This is a custom statusline for Claude Code that displays session information (m
 1. Reads JSON input from stdin containing session data (`model`, `context_window`, `cost`, `workspace`)
 2. Detects auth type (API key vs OAuth subscription) by checking `$ANTHROPIC_API_KEY` env var and `~/.claude/credentials.json`
 3. Calculates context usage metrics with 45K reserve for auto-compact
-4. Outputs ANSI-colored status line with visual progress bar
+4. Calls `5hour-usage.py` for subscription mode 5-hour window tracking
+5. Outputs ANSI-colored status line with visual progress bar
+
+**5hour-usage.py** - Python helper that:
+1. Scans JSONL files in `~/.claude/projects/` (session transcripts)
+2. Filters entries from the last 5 hours by timestamp
+3. Sums `input_tokens`, `output_tokens`, and `cache_creation_input_tokens`
+4. Returns JSON with total tokens for the rolling window
 
 **install.sh** / **uninstall.sh** - Manage installation to `~/.claude/scripts/` and update `~/.claude/settings.json` with the `statusLine` configuration.
 
@@ -23,8 +30,14 @@ To test the statusline script locally:
 echo '{"model":{"id":"claude-opus-4-5"},"context_window":{"context_window_size":200000,"total_input_tokens":15000}}' | ./enhanced-statusline.sh
 ```
 
+To test 5-hour usage calculation:
+```bash
+python3 ./5hour-usage.py
+```
+
 ## Dependencies
 
 - `jq` - Required for JSON parsing and install/uninstall scripts
 - `bc` - Used for cost calculations (usually pre-installed)
 - `git` - For branch detection
+- `python3` - For 5-hour usage tracking (optional, gracefully degrades)

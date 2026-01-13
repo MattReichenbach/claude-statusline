@@ -8,10 +8,14 @@ SETTINGS_FILE="$HOME/.claude/settings.json"
 
 echo "Uninstalling Enhanced Claude Code Statusline..."
 
-# Remove the script
+# Remove the scripts
 if [ -f "$SCRIPTS_DIR/enhanced-statusline.sh" ]; then
     rm "$SCRIPTS_DIR/enhanced-statusline.sh"
     echo "Removed statusline script"
+fi
+if [ -f "$SCRIPTS_DIR/5hour-usage.py" ]; then
+    rm "$SCRIPTS_DIR/5hour-usage.py"
+    echo "Removed 5-hour usage script"
 fi
 
 # Remove statusLine from settings

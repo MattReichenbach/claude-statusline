@@ -19,13 +19,17 @@ mkdir -p "$SCRIPTS_DIR"
 if [ -f "$SCRIPT_DIR/enhanced-statusline.sh" ]; then
     # Local install (cloned repo)
     cp "$SCRIPT_DIR/enhanced-statusline.sh" "$SCRIPTS_DIR/"
+    cp "$SCRIPT_DIR/5hour-usage.py" "$SCRIPTS_DIR/" 2>/dev/null || true
 else
     # Remote install (curl)
     curl -fsSL "https://raw.githubusercontent.com/artisanautomations/claude-statusline/main/enhanced-statusline.sh" \
         -o "$SCRIPTS_DIR/enhanced-statusline.sh"
+    curl -fsSL "https://raw.githubusercontent.com/artisanautomations/claude-statusline/main/5hour-usage.py" \
+        -o "$SCRIPTS_DIR/5hour-usage.py"
 fi
 
 chmod +x "$SCRIPTS_DIR/enhanced-statusline.sh"
+chmod +x "$SCRIPTS_DIR/5hour-usage.py" 2>/dev/null || true
 
 # Update settings.json
 if [ -f "$SETTINGS_FILE" ]; then
@@ -68,6 +72,7 @@ echo ""
 echo "The statusline shows:"
 echo "  - Model (Opus/Sonnet/Haiku)"
 echo "  - Auth type (API or SUB)"
+echo "  - 5-hour token usage (subscription mode)"
 echo "  - Context window with visual progress bar"
 echo "  - Token usage and remaining"
 echo "  - Cost (API mode only)"
