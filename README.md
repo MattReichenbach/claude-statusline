@@ -1,0 +1,72 @@
+# Enhanced Claude Code Statusline
+
+A custom statusline for [Claude Code](https://claude.ai/claude-code) that displays useful session information at a glance.
+
+![Statusline Example](https://via.placeholder.com/600x40?text=Opus+|+SUB+|+████░░░░░░+15K/200K+(7%)+[140K+left]+|+main)
+
+## What It Shows
+
+- **Model** - Current model (Opus, Sonnet, or Haiku)
+- **Auth Type** - API (using API key) or SUB (Claude subscription)
+- **Context Window** - Visual progress bar showing usage
+- **Token Count** - Current tokens / total context size
+- **Remaining** - Usable tokens left before auto-compact
+- **Cost** - Session cost in USD (API mode only)
+- **Git Branch** - Current branch when in a git repo
+
+## Installation
+
+### Option 1: Clone and Install
+
+```bash
+git clone https://github.com/reichenbach/claude-statusline.git
+cd claude-statusline
+./install.sh
+```
+
+### Option 2: Quick Install (curl)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/reichenbach/claude-statusline/main/install.sh | bash
+```
+
+### Manual Installation
+
+1. Copy `enhanced-statusline.sh` to `~/.claude/scripts/`
+2. Make it executable: `chmod +x ~/.claude/scripts/enhanced-statusline.sh`
+3. Add to `~/.claude/settings.json`:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/scripts/enhanced-statusline.sh",
+    "padding": 0
+  }
+}
+```
+
+4. Restart Claude Code
+
+## Uninstall
+
+```bash
+./uninstall.sh
+```
+
+Or manually remove the script and `statusLine` key from settings.json.
+
+## Requirements
+
+- Claude Code CLI
+- `jq` (for install script, optional for manual install)
+- `bc` (usually pre-installed on macOS/Linux)
+
+## Color Coding
+
+- **Context bar**: Green (<60%), Yellow (60-80%), Red (>80%)
+- **Auth type**: Green (subscription), Yellow (API key)
+
+## License
+
+MIT License - feel free to modify and share.
