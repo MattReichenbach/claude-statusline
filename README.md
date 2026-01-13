@@ -2,7 +2,11 @@
 
 A custom statusline for [Claude Code](https://claude.ai/claude-code) that displays useful session information at a glance.
 
-![Statusline Example](https://via.placeholder.com/800x40?text=v2.1.6+|+Opus+|+SUB+|+5h:1.2M+(3h15m)+|+████░░░░░░+15K/200K+(7%)+[140K+left]+|+main)
+```
+v2.1.6 | Opus | SUB | 5h:1.2M (3h15m) | ████░░░░░░ 15K/200K (7%) [140K left] | main
+```
+
+> Colors in terminal: version (dim), model (cyan), auth (green), 5h usage (green/yellow/red), context bar (green/yellow/red), git branch (blue)
 
 ## What It Shows
 
