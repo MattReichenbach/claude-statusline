@@ -19,7 +19,7 @@ A custom statusline for [Claude Code](https://claude.ai/claude-code) that displa
 ### Option 1: Clone and Install
 
 ```bash
-git clone https://github.com/reichenbach/claude-statusline.git
+git clone https://github.com/artisanautomations/claude-statusline.git
 cd claude-statusline
 ./install.sh
 ```
@@ -27,7 +27,7 @@ cd claude-statusline
 ### Option 2: Quick Install (curl)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/reichenbach/claude-statusline/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/artisanautomations/claude-statusline/main/install.sh | bash
 ```
 
 ### Manual Installation
