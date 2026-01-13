@@ -6,6 +6,12 @@
 # Read JSON from stdin
 input=$(cat)
 
+# Debug mode - log raw JSON to file
+DEBUG_LOG="$HOME/.claude/statusline-debug.json"
+if [ "${STATUSLINE_DEBUG:-0}" = "1" ]; then
+    echo "$input" | jq '.' > "$DEBUG_LOG" 2>/dev/null || echo "$input" > "$DEBUG_LOG"
+fi
+
 # =============================================================================
 # DETECT AUTH TYPE (API vs Subscription)
 # =============================================================================
