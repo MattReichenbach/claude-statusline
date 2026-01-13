@@ -2,7 +2,7 @@
 
 A custom statusline for [Claude Code](https://claude.ai/claude-code) that displays useful session information at a glance.
 
-![Statusline Example](https://via.placeholder.com/600x40?text=Opus+|+SUB+|+████░░░░░░+15K/200K+(7%)+[140K+left]+|+main)
+![Statusline Example](https://via.placeholder.com/800x40?text=v2.1.6+|+Opus+|+SUB+|+5h:1.2M+(3h15m)+|+████░░░░░░+15K/200K+(7%)+[140K+left]+|+main)
 
 ## What It Shows
 
