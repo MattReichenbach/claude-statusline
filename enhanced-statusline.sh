@@ -51,6 +51,36 @@ detect_auth_type() {
 # PARSE JSON DATA
 # =============================================================================
 
+# Version info
+VERSION=$(echo "$input" | jq -r '.version // ""' 2>/dev/null)
+
+# Check for updates (cached, refreshes hourly)
+UPDATE_AVAILABLE=""
+if [ -n "$VERSION" ]; then
+    CACHE_FILE="$HOME/.claude/latest-version-cache"
+    CACHE_MAX_AGE=3600  # 1 hour in seconds
+
+    # Check if cache exists and is fresh
+    if [ -f "$CACHE_FILE" ]; then
+        CACHE_AGE=$(($(date +%s) - $(stat -f %m "$CACHE_FILE" 2>/dev/null || stat -c %Y "$CACHE_FILE" 2>/dev/null || echo 0)))
+        if [ "$CACHE_AGE" -lt "$CACHE_MAX_AGE" ]; then
+            LATEST_VERSION=$(cat "$CACHE_FILE" 2>/dev/null)
+        fi
+    fi
+
+    # Refresh cache in background if needed
+    if [ -z "$LATEST_VERSION" ]; then
+        # Try to get latest version from npm (run in background to not block)
+        (npm view @anthropic-ai/claude-code version 2>/dev/null > "$CACHE_FILE" &)
+        LATEST_VERSION=$(cat "$CACHE_FILE" 2>/dev/null)
+    fi
+
+    # Compare versions
+    if [ -n "$LATEST_VERSION" ] && [ "$LATEST_VERSION" != "$VERSION" ]; then
+        UPDATE_AVAILABLE="*"
+    fi
+fi
+
 # Model info
 MODEL=$(echo "$input" | jq -r '.model.display_name // .model.id // "Unknown"' 2>/dev/null)
 MODEL_ID=$(echo "$input" | jq -r '.model.id // ""' 2>/dev/null)
@@ -226,6 +256,16 @@ esac
 
 # Build status line
 OUTPUT=""
+
+# Version (with update indicator)
+if [ -n "$VERSION" ]; then
+    if [ -n "$UPDATE_AVAILABLE" ]; then
+        OUTPUT+="${DIM}v${VERSION}${RESET}${YELLOW}${UPDATE_AVAILABLE}${RESET}"
+    else
+        OUTPUT+="${DIM}v${VERSION}${RESET}"
+    fi
+    OUTPUT+=" ${DIM}|${RESET} "
+fi
 
 # Model
 OUTPUT+="${CYAN}${MODEL_SHORT}${RESET}"
