@@ -25,7 +25,7 @@ v2.1.6 | Opus | SUB | 5h:1.2M (3h15m) | ████░░░░░░ 15K/200K 
 ### Option 1: Clone and Install
 
 ```bash
-git clone https://github.com/artisanautomations/claude-statusline.git
+git clone https://github.com/MattReichenbach/claude-statusline.git
 cd claude-statusline
 ./install.sh
 ```
@@ -33,7 +33,7 @@ cd claude-statusline
 ### Option 2: Quick Install (curl)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/artisanautomations/claude-statusline/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/MattReichenbach/claude-statusline/main/install.sh | bash
 ```
 
 ### Manual Installation

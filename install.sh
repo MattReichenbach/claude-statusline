@@ -1,6 +1,6 @@
 #!/bin/bash
 # Enhanced Claude Code Statusline - Installer
-# Run: curl -fsSL https://raw.githubusercontent.com/artisanautomations/claude-statusline/main/install.sh | bash
+# Run: curl -fsSL https://raw.githubusercontent.com/MattReichenbach/claude-statusline/main/install.sh | bash
 # Or:  ./install.sh
 
 set -e
@@ -22,9 +22,9 @@ if [ -f "$SCRIPT_DIR/enhanced-statusline.sh" ]; then
     cp "$SCRIPT_DIR/5hour-usage.py" "$SCRIPTS_DIR/" 2>/dev/null || true
 else
     # Remote install (curl)
-    curl -fsSL "https://raw.githubusercontent.com/artisanautomations/claude-statusline/main/enhanced-statusline.sh" \
+    curl -fsSL "https://raw.githubusercontent.com/MattReichenbach/claude-statusline/main/enhanced-statusline.sh" \
         -o "$SCRIPTS_DIR/enhanced-statusline.sh"
-    curl -fsSL "https://raw.githubusercontent.com/artisanautomations/claude-statusline/main/5hour-usage.py" \
+    curl -fsSL "https://raw.githubusercontent.com/MattReichenbach/claude-statusline/main/5hour-usage.py" \
         -o "$SCRIPTS_DIR/5hour-usage.py"
 fi
 
